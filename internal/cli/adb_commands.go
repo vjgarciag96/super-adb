@@ -18,6 +18,7 @@ var adbCommands = []string{
 	"emu",
 	"enable-verity",
 	"exec-out",
+	"force-stop",
 	"forward",
 	"get-devpath",
 	"get-serialno",
