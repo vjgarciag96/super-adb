@@ -55,9 +55,7 @@ func TestRunForceStop_SearchAborted_NoForceStopCall(t *testing.T) {
 	if len(f.Calls) != 1 {
 		t.Fatalf("expected 1 ADB call (pm list only), got %d: %+v", len(f.Calls), f.Calls)
 	}
-	if f.Calls[0].Args[0] == "shell" && len(f.Calls[0].Args) > 2 && f.Calls[0].Args[2] == "force-stop" {
-		t.Errorf("am force-stop must not be called when search is aborted")
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "list", "packages"})
 }
 
 func TestRunForceStop_ADBError_ReturnsError(t *testing.T) {

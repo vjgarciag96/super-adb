@@ -55,9 +55,7 @@ func TestRunClearData_SearchAborted_NoClearCall(t *testing.T) {
 	if len(f.Calls) != 1 {
 		t.Fatalf("expected 1 ADB call (pm list only), got %d: %+v", len(f.Calls), f.Calls)
 	}
-	if f.Calls[0].Args[0] == "shell" && len(f.Calls[0].Args) > 2 && f.Calls[0].Args[2] == "clear" {
-		t.Errorf("pm clear must not be called when search is aborted")
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "list", "packages"})
 }
 
 func TestRunClearData_ClearError_ReturnsError(t *testing.T) {

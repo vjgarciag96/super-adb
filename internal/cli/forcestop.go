@@ -24,8 +24,8 @@ find and select the app without needing to know its package name.`,
 		if len(args) > 0 {
 			pkg = args[0]
 		}
-		sel := search.BubbleTeaSelector{Stderr: os.Stderr}
-		return runForceStop(runner, serial, pkg, sel)
+		selector := search.BubbleTeaSelector{Stderr: os.Stderr}
+		return runForceStop(runner, serial, pkg, selector)
 	}),
 }
 
