@@ -10,11 +10,6 @@ import (
 	"github.com/vicgarci/sadb/adb/adbtest"
 )
 
-// errFake is a minimal error type shared across cli tests.
-type errFake string
-
-func (e errFake) Error() string { return string(e) }
-
 func TestShotRunE_WrongExtension_CorrectedToPng(t *testing.T) {
 	f := &adbtest.FakeRunner{}
 	f.QueueResponse("", nil)              // screencap

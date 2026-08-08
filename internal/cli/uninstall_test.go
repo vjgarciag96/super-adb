@@ -7,16 +7,6 @@ import (
 	"github.com/vicgarci/sadb/internal/search"
 )
 
-// stubSelector is a Selector that returns a preset package or error without opening a TUI.
-type stubSelector struct {
-	pkg string
-	err error
-}
-
-func (s *stubSelector) Select(_ []string) (string, error) {
-	return s.pkg, s.err
-}
-
 func TestRunUninstall_DirectPackage(t *testing.T) {
 	f := &adbtest.FakeRunner{}
 	f.QueueResponse("Success", nil)
@@ -53,19 +43,7 @@ func TestRunUninstall_SearchPath_PmListThenUninstall(t *testing.T) {
 	}
 
 	// Call 0: pm list packages
-	pmList := f.Calls[0]
-	if pmList.Serial != "emulator-5554" {
-		t.Errorf("pm list: expected serial %q, got %q", "emulator-5554", pmList.Serial)
-	}
-	wantPmArgs := []string{"shell", "pm", "list", "packages"}
-	if len(pmList.Args) != len(wantPmArgs) {
-		t.Fatalf("pm list: expected args %v, got %v", wantPmArgs, pmList.Args)
-	}
-	for i, a := range wantPmArgs {
-		if pmList.Args[i] != a {
-			t.Errorf("pm list: arg[%d]: expected %q, got %q", i, a, pmList.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "list", "packages"})
 
 	// Call 1: uninstall selected package
 	uninstall := f.Calls[1]
