@@ -19,19 +19,7 @@ func TestRunClearData_DirectPackage(t *testing.T) {
 	if len(f.Calls) != 1 {
 		t.Fatalf("expected 1 ADB call, got %d: %+v", len(f.Calls), f.Calls)
 	}
-	call := f.Calls[0]
-	if call.Serial != "emulator-5554" {
-		t.Errorf("expected serial %q, got %q", "emulator-5554", call.Serial)
-	}
-	wantArgs := []string{"shell", "pm", "clear", "com.example.app"}
-	if len(call.Args) != len(wantArgs) {
-		t.Fatalf("expected args %v, got %v", wantArgs, call.Args)
-	}
-	for i, a := range wantArgs {
-		if call.Args[i] != a {
-			t.Errorf("arg[%d]: expected %q, got %q", i, a, call.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "clear", "com.example.app"})
 }
 
 func TestRunClearData_SearchPath_PmListThenClear(t *testing.T) {
@@ -49,34 +37,10 @@ func TestRunClearData_SearchPath_PmListThenClear(t *testing.T) {
 	}
 
 	// Call 0: pm list packages
-	pmList := f.Calls[0]
-	if pmList.Serial != "emulator-5554" {
-		t.Errorf("pm list: expected serial %q, got %q", "emulator-5554", pmList.Serial)
-	}
-	wantPmArgs := []string{"shell", "pm", "list", "packages"}
-	if len(pmList.Args) != len(wantPmArgs) {
-		t.Fatalf("pm list: expected args %v, got %v", wantPmArgs, pmList.Args)
-	}
-	for i, a := range wantPmArgs {
-		if pmList.Args[i] != a {
-			t.Errorf("pm list: arg[%d]: expected %q, got %q", i, a, pmList.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "list", "packages"})
 
 	// Call 1: pm clear selected package
-	clear := f.Calls[1]
-	if clear.Serial != "emulator-5554" {
-		t.Errorf("pm clear: expected serial %q, got %q", "emulator-5554", clear.Serial)
-	}
-	wantClearArgs := []string{"shell", "pm", "clear", "com.example.bar"}
-	if len(clear.Args) != len(wantClearArgs) {
-		t.Fatalf("pm clear: expected args %v, got %v", wantClearArgs, clear.Args)
-	}
-	for i, a := range wantClearArgs {
-		if clear.Args[i] != a {
-			t.Errorf("pm clear: arg[%d]: expected %q, got %q", i, a, clear.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[1], "emulator-5554", []string{"shell", "pm", "clear", "com.example.bar"})
 }
 
 func TestRunClearData_SearchAborted_NoClearCall(t *testing.T) {

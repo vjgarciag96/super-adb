@@ -19,19 +19,7 @@ func TestRunForceStop_DirectPackage(t *testing.T) {
 	if len(f.Calls) != 1 {
 		t.Fatalf("expected 1 ADB call, got %d: %+v", len(f.Calls), f.Calls)
 	}
-	call := f.Calls[0]
-	if call.Serial != "emulator-5554" {
-		t.Errorf("expected serial %q, got %q", "emulator-5554", call.Serial)
-	}
-	wantArgs := []string{"shell", "am", "force-stop", "com.example.app"}
-	if len(call.Args) != len(wantArgs) {
-		t.Fatalf("expected args %v, got %v", wantArgs, call.Args)
-	}
-	for i, a := range wantArgs {
-		if call.Args[i] != a {
-			t.Errorf("arg[%d]: expected %q, got %q", i, a, call.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "am", "force-stop", "com.example.app"})
 }
 
 func TestRunForceStop_SearchPath_PmListThenForceStop(t *testing.T) {
@@ -49,34 +37,10 @@ func TestRunForceStop_SearchPath_PmListThenForceStop(t *testing.T) {
 	}
 
 	// Call 0: pm list packages
-	pmList := f.Calls[0]
-	if pmList.Serial != "emulator-5554" {
-		t.Errorf("pm list: expected serial %q, got %q", "emulator-5554", pmList.Serial)
-	}
-	wantPmArgs := []string{"shell", "pm", "list", "packages"}
-	if len(pmList.Args) != len(wantPmArgs) {
-		t.Fatalf("pm list: expected args %v, got %v", wantPmArgs, pmList.Args)
-	}
-	for i, a := range wantPmArgs {
-		if pmList.Args[i] != a {
-			t.Errorf("pm list: arg[%d]: expected %q, got %q", i, a, pmList.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "list", "packages"})
 
 	// Call 1: am force-stop selected package
-	stop := f.Calls[1]
-	if stop.Serial != "emulator-5554" {
-		t.Errorf("am force-stop: expected serial %q, got %q", "emulator-5554", stop.Serial)
-	}
-	wantStopArgs := []string{"shell", "am", "force-stop", "com.example.bar"}
-	if len(stop.Args) != len(wantStopArgs) {
-		t.Fatalf("am force-stop: expected args %v, got %v", wantStopArgs, stop.Args)
-	}
-	for i, a := range wantStopArgs {
-		if stop.Args[i] != a {
-			t.Errorf("am force-stop: arg[%d]: expected %q, got %q", i, a, stop.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[1], "emulator-5554", []string{"shell", "am", "force-stop", "com.example.bar"})
 }
 
 func TestRunForceStop_SearchAborted_NoForceStopCall(t *testing.T) {

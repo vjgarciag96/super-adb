@@ -19,19 +19,7 @@ func TestRunLaunch_DirectPackage(t *testing.T) {
 	if len(f.Calls) != 1 {
 		t.Fatalf("expected 1 ADB call, got %d: %+v", len(f.Calls), f.Calls)
 	}
-	call := f.Calls[0]
-	if call.Serial != "emulator-5554" {
-		t.Errorf("expected serial %q, got %q", "emulator-5554", call.Serial)
-	}
-	wantArgs := []string{"shell", "monkey", "-p", "com.example.app", "-c", "android.intent.category.LAUNCHER", "1"}
-	if len(call.Args) != len(wantArgs) {
-		t.Fatalf("expected args %v, got %v", wantArgs, call.Args)
-	}
-	for i, a := range wantArgs {
-		if call.Args[i] != a {
-			t.Errorf("arg[%d]: expected %q, got %q", i, a, call.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "monkey", "-p", "com.example.app", "-c", "android.intent.category.LAUNCHER", "1"})
 }
 
 func TestRunLaunch_SearchPath_PmListThenMonkey(t *testing.T) {
@@ -49,34 +37,10 @@ func TestRunLaunch_SearchPath_PmListThenMonkey(t *testing.T) {
 	}
 
 	// Call 0: pm list packages
-	pmList := f.Calls[0]
-	if pmList.Serial != "emulator-5554" {
-		t.Errorf("pm list: expected serial %q, got %q", "emulator-5554", pmList.Serial)
-	}
-	wantPmArgs := []string{"shell", "pm", "list", "packages"}
-	if len(pmList.Args) != len(wantPmArgs) {
-		t.Fatalf("pm list: expected args %v, got %v", wantPmArgs, pmList.Args)
-	}
-	for i, a := range wantPmArgs {
-		if pmList.Args[i] != a {
-			t.Errorf("pm list: arg[%d]: expected %q, got %q", i, a, pmList.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[0], "emulator-5554", []string{"shell", "pm", "list", "packages"})
 
 	// Call 1: monkey
-	monkey := f.Calls[1]
-	if monkey.Serial != "emulator-5554" {
-		t.Errorf("monkey: expected serial %q, got %q", "emulator-5554", monkey.Serial)
-	}
-	wantMonkeyArgs := []string{"shell", "monkey", "-p", "com.example.bar", "-c", "android.intent.category.LAUNCHER", "1"}
-	if len(monkey.Args) != len(wantMonkeyArgs) {
-		t.Fatalf("monkey: expected args %v, got %v", wantMonkeyArgs, monkey.Args)
-	}
-	for i, a := range wantMonkeyArgs {
-		if monkey.Args[i] != a {
-			t.Errorf("monkey: arg[%d]: expected %q, got %q", i, a, monkey.Args[i])
-		}
-	}
+	assertCall(t, f.Calls[1], "emulator-5554", []string{"shell", "monkey", "-p", "com.example.bar", "-c", "android.intent.category.LAUNCHER", "1"})
 }
 
 func TestRunLaunch_SearchAborted_NoMonkeyCall(t *testing.T) {
