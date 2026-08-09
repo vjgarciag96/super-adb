@@ -69,8 +69,6 @@ func recordRunE(cmd *cobra.Command, args []string, runner adb.Runner, serial str
 	return nil
 }
 
-// runRecord records the screen on the given device and saves it to localPath.
-// Device resolution has already happened; serial is the resolved device serial.
 func runRecord(runner adb.Runner, serial, localPath string) (string, error) {
 	return capture.RunVideo(serial, runner, localPath)
 }

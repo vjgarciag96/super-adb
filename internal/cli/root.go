@@ -11,14 +11,6 @@ import (
 	"github.com/vicgarci/sadb/internal/session"
 )
 
-// withDevice wraps a curated command's RunE so that device resolution happens
-// automatically before the command body runs. The resolved serial and the
-// ADB runner are injected into fn; no command needs to call device.Resolve,
-// read SADB_DEVICE, or define its own -s flag.
-//
-// Resolution priority (highest first):
-//
-//	-s flag  >  SADB_DEVICE env  >  auto-select / picker
 // defaultResolveConfig returns the standard device resolution config using the
 // real BubbleTeaPicker and file-backed session store.
 func defaultResolveConfig() device.ResolveConfig {
@@ -48,7 +40,6 @@ func withDevice(fn func(cmd *cobra.Command, args []string, runner adb.Runner, se
 	}
 }
 
-// rootCmd is the top-level sadb command.
 var rootCmd = &cobra.Command{
 	Use:   "sadb",
 	Short: "A TUI-enhanced wrapper around ADB for Android developers",
@@ -102,7 +93,6 @@ func extractSerial(args []string) (serial string, remaining []string) {
 	return "", args
 }
 
-// Execute runs the root command.
 func Execute() error {
 	return rootCmd.Execute()
 }

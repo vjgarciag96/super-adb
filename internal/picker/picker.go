@@ -29,22 +29,16 @@ func New(devices []string) Model {
 	return Model{devices: devices, vp: viewport.Viewport{Height: 10}}
 }
 
-// Cursor returns the current highlighted index.
 func (m Model) Cursor() int { return m.vp.Cursor }
-
-// ViewOffset returns the index of the first visible device in the list.
-func (m Model) ViewOffset() int { return m.vp.Offset }
 
 // Selected returns the serial of the chosen device, or "" if no selection has been made.
 func (m Model) Selected() string { return m.selected }
 
-// Aborted reports whether the user cancelled.
 func (m Model) Aborted() bool { return m.aborted }
 
 // Init satisfies tea.Model; no startup commands needed.
 func (m Model) Init() tea.Cmd { return nil }
 
-// Update processes keyboard input.
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:

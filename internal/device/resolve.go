@@ -49,7 +49,6 @@ func Resolve(envSerial, flagSerial string, runner adb.Runner, cfg ResolveConfig)
 		return envSerial, nil
 	}
 
-	// Query connected devices.
 	out, err := runner.Run("", "devices")
 	if err != nil {
 		return "", fmt.Errorf("listing devices: %w", err)
@@ -66,7 +65,6 @@ func Resolve(envSerial, flagSerial string, runner adb.Runner, cfg ResolveConfig)
 		// Stored serial is no longer connected — clear it so the file never
 		// holds a serial that isn't currently attached.
 		_ = cfg.Store.Save("")
-		// Fall through to normal resolution.
 	}
 
 	switch len(serials) {

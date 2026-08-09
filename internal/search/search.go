@@ -53,19 +53,13 @@ func New(packages []string) Model {
 	return Model{packages: packages, vp: viewport.Viewport{Height: 10}}
 }
 
-// Filter returns the current filter string.
 func (m Model) Filter() string { return m.filter }
-
-// Cursor returns the current highlighted index within the filtered list.
-func (m Model) Cursor() int { return m.vp.Cursor }
-
-// ViewOffset returns the index of the first visible item in the filtered list.
+func (m Model) Cursor() int    { return m.vp.Cursor }
 func (m Model) ViewOffset() int { return m.vp.Offset }
 
 // Selected returns the chosen package name, or "" if no selection has been made.
 func (m Model) Selected() string { return m.selected }
 
-// Aborted reports whether the user cancelled.
 func (m Model) Aborted() bool { return m.aborted }
 
 // filtered returns the subset of packages matching the current filter.
@@ -86,7 +80,6 @@ func (m Model) filtered() []string {
 // Init satisfies tea.Model; no startup commands needed.
 func (m Model) Init() tea.Cmd { return nil }
 
-// Update processes keyboard input.
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
@@ -171,18 +164,3 @@ func (s BubbleTeaSelector) Select(packages []string) (string, error) {
 	return m.Selected(), nil
 }
 
-// BubbleTeaSearcher fetches the package list from the active device and runs the interactive TUI.
-type BubbleTeaSearcher struct {
-	// Stderr is the writer for TUI output. Should be set to os.Stderr by callers.
-	Stderr io.Writer
-}
-
-// Search fetches installed packages from the device identified by serial and launches the
-// interactive TUI. It returns the selected package name, or ErrAborted if the user cancels.
-func (s BubbleTeaSearcher) Search(serial string, runner adb.Runner) (string, error) {
-	packages, err := FetchPackages(serial, runner)
-	if err != nil {
-		return "", err
-	}
-	return BubbleTeaSelector{Stderr: s.Stderr}.Select(packages)
-}

@@ -17,7 +17,6 @@ type Runner interface {
 // ShellRunner is the real Runner implementation. It delegates to the adb binary on PATH.
 type ShellRunner struct{}
 
-// Run shells out to adb, injecting -s <serial> when a serial is provided.
 func (r ShellRunner) Run(serial string, args ...string) (string, error) {
 	var cmdArgs []string
 	if serial != "" {

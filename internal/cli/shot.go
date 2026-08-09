@@ -39,8 +39,6 @@ func shotRunE(cmd *cobra.Command, args []string, runner adb.Runner, serial strin
 	return nil
 }
 
-// runShot takes a screenshot on the given device and saves it to localPath.
-// Device resolution has already happened; serial is the resolved device serial.
 func runShot(runner adb.Runner, serial, localPath string) (string, error) {
 	return capture.RunPhoto(serial, runner, localPath)
 }
