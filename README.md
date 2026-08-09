@@ -28,6 +28,7 @@ Shell completions (zsh, bash, fish) are activated automatically.
 | `sadb uninstall [package]` | Uninstall a package, with fuzzy search if no package given |
 | `sadb clear-data [package]` | Clear app data, with fuzzy search if no package given |
 | `sadb launch [package]` | Launch an app, with fuzzy search if no package given |
+| `sadb force-stop [package]` | Force-stop an app, with fuzzy search if no package given |
 | `sadb completion install` | Install shell completions manually |
 
 ## Requirements
